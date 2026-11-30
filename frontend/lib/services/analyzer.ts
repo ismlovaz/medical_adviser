@@ -10,15 +10,15 @@ export interface AnalysisResult {
 }
 
 export async function analyzeRisk(
-    data: AdvancedScreeningFormValues, 
-    mode: 'basic' | 'clinical', 
+    data: AdvancedScreeningFormValues,
+    mode: 'basic' | 'clinical',
     locale: string = 'en'
 ): Promise<AnalysisResult> {
     let pythonResult: any = null;
 
     if (process.env.USE_PYTHON_BACKEND === 'true') {
         const mlApiUrl = process.env.ML_API_URL || "http://127.0.0.1:8000";
-        
+
         // 1. Map data to Python backend schemas
         let payload: any = {};
         if (mode === 'basic') {
@@ -53,8 +53,10 @@ export async function analyzeRisk(
                 sex: data.gender === "M" ? "M" : "F",
                 chest_pain_type: data.chestPainType ? chestPainMap[data.chestPainType] : "ASY",
                 resting_bp: data.bloodPressureHi || 120,
-                cholesterol: data.cholesterolLevel || 200, 
-                fasting_bs: data.glucoseLevel && data.glucoseLevel > 120 ? true : false,
+                // mg/dl from the lab-test step; null = not measured (the model has a "missing" indicator).
+                // The 1-3 cholesterol *category* of the basic form must not be sent here.
+                cholesterol: data.cholesterolMgDl ?? null,
+                fasting_bs: data.fastingBS ?? false,
                 resting_ecg: data.restingECG ? ecgMap[data.restingECG] : "Normal",
                 max_hr: data.maxHeartRate || 150,
                 exercise_angina: data.exerciseAngina || false,
@@ -90,17 +92,19 @@ export async function analyzeRisk(
         }
     });
 
-    const languageInstruction = locale === 'ko' 
+    const languageInstruction = locale === 'ko'
         ? "CRITICAL: You MUST write the 'conclusion' and 'recommendations' entirely in professional Korean medical terminology using the formal-polite level (하십시오체)."
         : "CRITICAL: You MUST write the 'conclusion' and 'recommendations' in English using professional medical terminology.";
 
     let prompt = "";
     if (pythonResult) {
         prompt = `
-You are an expert Cardiologist AI. 
+You are an expert Cardiologist AI.
 A machine learning model has analyzed the patient data and determined the following:
 - Risk Percentage: ${pythonResult.risk_percentage}%
-- Top Risk Factors (SHAP analysis): ${JSON.stringify(pythonResult.top_factors, null, 2)}
+- Risk Level (from the calibrated model): ${pythonResult.risk_level}
+- Average risk in the training population: ${Math.round(pythonResult.base_value * 100)}%
+- Top Risk Factors (SHAP analysis, impact in percentage points of risk): ${JSON.stringify(pythonResult.top_factors, null, 2)}
 
 Patient Raw Data:
 ${JSON.stringify(data, null, 2)}
@@ -142,7 +146,8 @@ Return ONLY a JSON object matching this structure exactly:
         if (pythonResult) {
             return {
                 riskPercentage: pythonResult.risk_percentage,
-                riskLevel: geminiJson.riskLevel || (pythonResult.risk_percentage > 50 ? "High" : "Moderate"),
+                // the risk level comes from the ML model's validated screening threshold, not from the LLM
+                riskLevel: pythonResult.risk_level,
                 conclusion: geminiJson.conclusion,
                 recommendations: geminiJson.recommendations,
                 shapData: pythonResult.top_factors
@@ -155,7 +160,7 @@ Return ONLY a JSON object matching this structure exactly:
         console.error("Gemini Analysis Error Details:", error.message || error);
         return {
             riskPercentage: pythonResult ? pythonResult.risk_percentage : 50,
-            riskLevel: "Moderate",
+            riskLevel: pythonResult ? pythonResult.risk_level : "Moderate",
             conclusion: "Analysis completed with partial fallback due to AI text generation error.",
             recommendations: ["Consult a physician for proper analysis based on your risk score."],
             shapData: pythonResult ? pythonResult.top_factors : undefined

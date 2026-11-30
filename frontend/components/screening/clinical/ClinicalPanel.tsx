@@ -119,39 +119,41 @@ export function ClinicalPanel({ step }: { step: number }) {
                 </div>
             )}
 
-            {/* Angiography & Blood */}
+            {/* Blood tests (inputs of the clinical model) */}
             {step === 3 && (
                 <div className="animate-in fade-in slide-in-from-bottom-4 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                     <div className="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-3">
                         <Stethoscope className="h-5 w-5 text-indigo-600" />
-                        <h3 className="font-semibold text-slate-800">{t('groupAngiography')}</h3>
+                        <h3 className="font-semibold text-slate-800">{t('groupBloodTests')}</h3>
                     </div>
                     <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-slate-700">{t('majorVessels')}</label>
-                            <input 
+                            <label className="text-sm font-medium text-slate-700">{t('cholesterolMgDl')}</label>
+                            <input
                                 type="number"
-                                min="0"
-                                max="3"
-                                {...register("majorVessels", { setValueAs: parseNumber })}
+                                min="70"
+                                max="700"
+                                {...register("cholesterolMgDl", { setValueAs: parseNumber })}
                                 className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors text-slate-700"
-                                placeholder="0-3"
+                                placeholder="e.g. 210"
                             />
-                            {errors.majorVessels && <p className="text-red-500 text-xs mt-1">{errors.majorVessels.message}</p>}
+                            <p className="text-xs text-slate-500">{t('cholesterolMgDlHint')}</p>
+                            {errors.cholesterolMgDl && <p className="text-red-500 text-xs mt-1">{errors.cholesterolMgDl.message}</p>}
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-slate-700">{t('thalassemia')}</label>
-                            <select 
-                                {...register("thalassemia", { setValueAs: v => v === "" || v === null ? null : v })}
+                            <label className="text-sm font-medium text-slate-700">{t('fastingBS')}</label>
+                            <select
+                                {...register("fastingBS", {
+                                    setValueAs: (v) => (v === "" || v === null) ? null : v === "true"
+                                })}
                                 className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors text-slate-700"
                             >
                                 <option value="">--</option>
-                                <option value="normal">{t('thal_normal')}</option>
-                                <option value="fixed_defect">{t('thal_fixed_defect')}</option>
-                                <option value="reversable_defect">{t('thal_reversable_defect')}</option>
+                                <option value="true">{t('yes')}</option>
+                                <option value="false">{t('no')}</option>
                             </select>
-                            {errors.thalassemia && <p className="text-red-500 text-xs mt-1">{errors.thalassemia.message}</p>}
+                            {errors.fastingBS && <p className="text-red-500 text-xs mt-1">{errors.fastingBS.message}</p>}
                         </div>
                     </div>
                 </div>

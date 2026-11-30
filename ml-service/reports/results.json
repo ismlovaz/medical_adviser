@@ -1,0 +1,714 @@
+{
+  "cleaning": {
+    "rows_raw": 70000,
+    "duplicates_removed": 24,
+    "implausible_removed": 1392,
+    "rows_clean": 68584
+  },
+  "heart_missing": {
+    "chol_zero": 172,
+    "disease_rate_missing": 0.8837209302325582,
+    "disease_rate_measured": 0.4772117962466488
+  },
+  "baselines_basic": [
+    {
+      "model": "Original pipeline (raw data)",
+      "roc_auc": 0.8040608465442274,
+      "accuracy": 0.7372773109243698,
+      "precision": 0.7544405855102714,
+      "recall": 0.7031819020701475,
+      "f1": 0.7278850775426277,
+      "auc_std": 0.00512504658733831,
+      "time_s": 28.3,
+      "note": "uncleaned data"
+    },
+    {
+      "model": "Stacking (XGB + CatBoost -> LR)",
+      "roc_auc": 0.802093520201191,
+      "accuracy": 0.7352305266420849,
+      "precision": 0.7526670976489835,
+      "recall": 0.6924596983879355,
+      "f1": 0.7212824852748645,
+      "auc_std": 0.0028804135064595215,
+      "time_s": 55.8,
+      "note": ""
+    },
+    {
+      "model": "CatBoost",
+      "roc_auc": 0.8017657341175379,
+      "accuracy": 0.7353677611521336,
+      "precision": 0.7544218973098135,
+      "recall": 0.6896862541168314,
+      "f1": 0.7205780293601467,
+      "auc_std": 0.00262057620881808,
+      "time_s": 13.1,
+      "note": ""
+    },
+    {
+      "model": "XGBoost",
+      "roc_auc": 0.8017384467757456,
+      "accuracy": 0.7357108408068797,
+      "precision": 0.755749354233302,
+      "recall": 0.6883688680880569,
+      "f1": 0.7204544371890236,
+      "auc_std": 0.0031881244035319323,
+      "time_s": 1.3,
+      "note": ""
+    },
+    {
+      "model": "Random Forest",
+      "roc_auc": 0.8001728007073654,
+      "accuracy": 0.732949100930869,
+      "precision": 0.7621241336330824,
+      "recall": 0.6691280984572716,
+      "f1": 0.7125705760387504,
+      "auc_std": 0.0028688737495554625,
+      "time_s": 3.6,
+      "note": ""
+    },
+    {
+      "model": "KNN (k=51)",
+      "roc_auc": 0.7921729805919311,
+      "accuracy": 0.729192386214494,
+      "precision": 0.7530866049618782,
+      "recall": 0.6735309412376494,
+      "f1": 0.7110614734087589,
+      "auc_std": 0.0037374565274024938,
+      "time_s": 20.0,
+      "note": ""
+    },
+    {
+      "model": "Logistic Regression",
+      "roc_auc": 0.7916661929339951,
+      "accuracy": 0.7278543876247813,
+      "precision": 0.7545516442264643,
+      "recall": 0.6669440110937771,
+      "f1": 0.7080350201093794,
+      "auc_std": 0.0025772861671830936,
+      "time_s": 0.2,
+      "note": ""
+    },
+    {
+      "model": "Decision Tree (depth 6)",
+      "roc_auc": 0.7912067407273767,
+      "accuracy": 0.7291581029650899,
+      "precision": 0.763496745038488,
+      "recall": 0.6563355867568036,
+      "f1": 0.7055100076295953,
+      "auc_std": 0.003543213403697234,
+      "time_s": 0.4,
+      "note": ""
+    },
+    {
+      "model": "SVM (RBF)",
+      "roc_auc": 0.7866272047237548,
+      "accuracy": 0.73,
+      "precision": 0.7590753406137881,
+      "recall": 0.665727037820061,
+      "f1": 0.7093012440402784,
+      "auc_std": 0.01249587313978216,
+      "time_s": 8.2,
+      "note": "10k subsample"
+    }
+  ],
+  "baselines_clinical": [
+    {
+      "model": "Random Forest",
+      "roc_auc": 0.9259440545507978,
+      "accuracy": 0.8564102564102564,
+      "precision": 0.8511308591397839,
+      "recall": 0.8982624966586474,
+      "f1": 0.8739074002324682,
+      "auc_std": 0.03241905054359307,
+      "time_s": 1.5,
+      "note": ""
+    },
+    {
+      "model": "CatBoost",
+      "roc_auc": 0.9252476032194312,
+      "accuracy": 0.8692307692307691,
+      "precision": 0.8705971111425977,
+      "recall": 0.898209035017375,
+      "f1": 0.8839081725226345,
+      "auc_std": 0.032350392764682795,
+      "time_s": 2.9,
+      "note": ""
+    },
+    {
+      "model": "Stacking (XGB + CatBoost -> LR)",
+      "roc_auc": 0.9240197785935382,
+      "accuracy": 0.8679487179487179,
+      "precision": 0.8687822726785592,
+      "recall": 0.8981823041967388,
+      "f1": 0.8827123732021132,
+      "auc_std": 0.031371185735277335,
+      "time_s": 12.4,
+      "note": ""
+    },
+    {
+      "model": "SVM (RBF)",
+      "roc_auc": 0.9224298924734752,
+      "accuracy": 0.8653846153846153,
+      "precision": 0.855600311669994,
+      "recall": 0.9121357925688318,
+      "f1": 0.8822287285798716,
+      "auc_std": 0.026156848083669654,
+      "time_s": 0.1,
+      "note": ""
+    },
+    {
+      "model": "Logistic Regression",
+      "roc_auc": 0.9223247678486338,
+      "accuracy": 0.8602564102564102,
+      "precision": 0.860289021715358,
+      "recall": 0.8936113338679498,
+      "f1": 0.8762586506128865,
+      "auc_std": 0.02821020822002711,
+      "time_s": 0.1,
+      "note": ""
+    },
+    {
+      "model": "XGBoost",
+      "roc_auc": 0.9216598456032228,
+      "accuracy": 0.8666666666666668,
+      "precision": 0.8683410567331963,
+      "recall": 0.8958032611601177,
+      "f1": 0.8813666279714933,
+      "auc_std": 0.030546705353139036,
+      "time_s": 0.5,
+      "note": ""
+    },
+    {
+      "model": "KNN (k=15)",
+      "roc_auc": 0.9172570054950377,
+      "accuracy": 0.8461538461538461,
+      "precision": 0.8615884580742937,
+      "recall": 0.8609997326917936,
+      "f1": 0.8610703262589704,
+      "auc_std": 0.01964241405136532,
+      "time_s": 0.2,
+      "note": ""
+    },
+    {
+      "model": "Decision Tree (depth 4)",
+      "roc_auc": 0.896353844118915,
+      "accuracy": 0.8358974358974359,
+      "precision": 0.8454198280998199,
+      "recall": 0.861213579256883,
+      "f1": 0.8531289861239737,
+      "auc_std": 0.03848645253065948,
+      "time_s": 0.1,
+      "note": ""
+    }
+  ],
+  "tuning": [
+    {
+      "mode": "basic",
+      "default_stacking_auc": 0.802093520201191,
+      "tuned_stacking_auc": 0.8021727336541673,
+      "tuned_auc_std": 0.0028731266781869083,
+      "tuned_recall@0.5": 0.6912809845727163,
+      "tuned_accuracy": 0.7354707021144157
+    },
+    {
+      "mode": "clinical",
+      "default_stacking_auc": 0.9240197785935382,
+      "tuned_stacking_auc": 0.9349288312654304,
+      "tuned_auc_std": 0.0267969808877265,
+      "tuned_recall@0.5": 0.9028334669874365,
+      "tuned_accuracy": 0.873076923076923
+    }
+  ],
+  "best_params": {
+    "basic": {
+      "xgb": {
+        "subsample": 0.6,
+        "reg_lambda": 10,
+        "n_estimators": 300,
+        "min_child_weight": 3,
+        "max_depth": 5,
+        "learning_rate": 0.02,
+        "colsample_bytree": 0.5
+      },
+      "cat": {
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 10,
+        "iterations": 500,
+        "depth": 6
+      },
+      "lr_C": 0.01
+    },
+    "clinical": {
+      "xgb": {
+        "subsample": 0.7,
+        "reg_lambda": 1,
+        "n_estimators": 200,
+        "min_child_weight": 5,
+        "max_depth": 6,
+        "learning_rate": 0.03,
+        "colsample_bytree": 0.5
+      },
+      "cat": {
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 5,
+        "iterations": 300,
+        "depth": 5
+      },
+      "lr_C": 0.1
+    },
+    "calibration": {
+      "basic": "isotonic",
+      "clinical": "none"
+    },
+    "threshold": {
+      "basic": 0.36,
+      "clinical": 0.52
+    },
+    "target_recall": {
+      "basic": 0.8,
+      "clinical": 0.9
+    }
+  },
+  "feature_selection": [
+    {
+      "mode": "basic",
+      "features": "raw 11 features",
+      "model": "LR",
+      "cv_auc": 0.7916288116915036,
+      "std": 0.002570761195561044
+    },
+    {
+      "mode": "basic",
+      "features": "raw 11 features",
+      "model": "XGBoost",
+      "cv_auc": 0.800919782941109,
+      "std": 0.0027803409904436065
+    },
+    {
+      "mode": "basic",
+      "features": "+ engineered (14)",
+      "model": "LR",
+      "cv_auc": 0.7916871401636109,
+      "std": 0.002575577228781092
+    },
+    {
+      "mode": "basic",
+      "features": "+ engineered (14)",
+      "model": "XGBoost",
+      "cv_auc": 0.8017761435053072,
+      "std": 0.002867981653785293
+    },
+    {
+      "mode": "basic",
+      "features": "SelectKBest MI k=5",
+      "model": "LR",
+      "cv_auc": 0.7786983390557761,
+      "std": 0.00304492293013723
+    },
+    {
+      "mode": "basic",
+      "features": "SelectKBest MI k=5",
+      "model": "XGBoost",
+      "cv_auc": 0.78563604065244,
+      "std": 0.0034949058837917455
+    },
+    {
+      "mode": "basic",
+      "features": "SelectKBest MI k=8",
+      "model": "LR",
+      "cv_auc": 0.7899466387420961,
+      "std": 0.0024666387503736423
+    },
+    {
+      "mode": "basic",
+      "features": "SelectKBest MI k=8",
+      "model": "XGBoost",
+      "cv_auc": 0.7985669543423075,
+      "std": 0.002835461298392691
+    },
+    {
+      "mode": "basic",
+      "features": "PCA 95% variance",
+      "model": "LR",
+      "cv_auc": 0.7916514577911085,
+      "std": 0.002588427723485909
+    },
+    {
+      "mode": "basic",
+      "features": "PCA 95% variance",
+      "model": "XGBoost",
+      "cv_auc": 0.7989205139819394,
+      "std": 0.002824618368631309
+    },
+    {
+      "mode": "clinical",
+      "features": "all features (one-hot)",
+      "model": "LR",
+      "cv_auc": 0.9231885552240492,
+      "std": 0.027611067200756494
+    },
+    {
+      "mode": "clinical",
+      "features": "all features (one-hot)",
+      "model": "XGBoost",
+      "cv_auc": 0.9333676517223115,
+      "std": 0.026326912072125848
+    },
+    {
+      "mode": "clinical",
+      "features": "SelectKBest MI k=5",
+      "model": "LR",
+      "cv_auc": 0.9066783496402409,
+      "std": 0.036237322815568296
+    },
+    {
+      "mode": "clinical",
+      "features": "SelectKBest MI k=5",
+      "model": "XGBoost",
+      "cv_auc": 0.9145163354092609,
+      "std": 0.03389803957336907
+    },
+    {
+      "mode": "clinical",
+      "features": "SelectKBest MI k=8",
+      "model": "LR",
+      "cv_auc": 0.9161717203413797,
+      "std": 0.026469278953242883
+    },
+    {
+      "mode": "clinical",
+      "features": "SelectKBest MI k=8",
+      "model": "XGBoost",
+      "cv_auc": 0.9247486057635633,
+      "std": 0.033606810109962415
+    },
+    {
+      "mode": "clinical",
+      "features": "PCA 95% variance",
+      "model": "LR",
+      "cv_auc": 0.9239514517381398,
+      "std": 0.028762046529276716
+    },
+    {
+      "mode": "clinical",
+      "features": "PCA 95% variance",
+      "model": "XGBoost",
+      "cv_auc": 0.9190038258832931,
+      "std": 0.026933034877332358
+    }
+  ],
+  "mutual_information": {
+    "basic": {
+      "ap_hi": 0.1174,
+      "mean_arterial_pressure": 0.1093,
+      "ap_lo": 0.0706,
+      "pulse_pressure": 0.0694,
+      "age": 0.0299,
+      "cholesterol": 0.0296,
+      "bmi": 0.023,
+      "weight": 0.0189,
+      "gluc": 0.0074,
+      "active": 0.0054,
+      "gender": 0.0036,
+      "alco": 0.0002,
+      "height": 0.0,
+      "smoke": 0.0
+    },
+    "clinical": {
+      "ST_Slope_0.0": 0.2418,
+      "ST_Slope_1.0": 0.186,
+      "ChestPainType_3.0": 0.142,
+      "Oldpeak": 0.137,
+      "ExerciseAngina": 0.1101,
+      "ChestPainType_1.0": 0.1056,
+      "MaxHR": 0.0937,
+      "Cholesterol": 0.0815,
+      "Sex": 0.0625,
+      "Age": 0.0473,
+      "Cholesterol_missing": 0.0441,
+      "FastingBS": 0.0249,
+      "ST_Slope_2.0": 0.0244,
+      "RestingECG_2.0": 0.0091,
+      "RestingECG_1.0": 0.009,
+      "ChestPainType_2.0": 0.0,
+      "RestingECG_0.0": 0.0,
+      "RestingBP": 0.0,
+      "ChestPainType_0.0": 0.0
+    }
+  },
+  "smote": [
+    {
+      "model": "clinical: Stacking (tuned), no resampling",
+      "roc_auc": 0.9349288312654304,
+      "auc_std": 0.0267969808877265,
+      "recall": 0.9028334669874365,
+      "precision": 0.8726281766683393,
+      "f1": 0.8871797771883696
+    },
+    {
+      "model": "clinical: Stacking (tuned) + SMOTE",
+      "roc_auc": 0.9344311509804346,
+      "auc_std": 0.02728927565294258,
+      "recall": 0.895883453622026,
+      "precision": 0.8778260220539081,
+      "f1": 0.8865511846225498
+    }
+  ],
+  "calibration": [
+    {
+      "mode": "basic",
+      "calibration": "none",
+      "cv_brier": 0.18026081705324906
+    },
+    {
+      "mode": "basic",
+      "calibration": "sigmoid",
+      "cv_brier": 0.18027612900188833
+    },
+    {
+      "mode": "basic",
+      "calibration": "isotonic",
+      "cv_brier": 0.1801191429533039
+    },
+    {
+      "mode": "clinical",
+      "calibration": "none",
+      "cv_brier": 0.09561071934204579
+    },
+    {
+      "mode": "clinical",
+      "calibration": "sigmoid",
+      "cv_brier": 0.09718671752919184
+    },
+    {
+      "mode": "clinical",
+      "calibration": "isotonic",
+      "cv_brier": 0.09677092280208943
+    }
+  ],
+  "test": [
+    {
+      "mode": "basic",
+      "roc_auc": 0.8011954310672611,
+      "auc_95ci": "[0.793, 0.810]",
+      "brier": 0.18129409133045127,
+      "threshold": "0.50 (default)",
+      "accuracy": 0.7326982892690513,
+      "precision": 0.7456950860982781,
+      "recall": 0.6976424361493124,
+      "specificity": 0.7670257791458254,
+      "f1": 0.7208688591149005
+    },
+    {
+      "mode": "basic",
+      "roc_auc": 0.8011954310672611,
+      "auc_95ci": "[0.793, 0.810]",
+      "brier": 0.18129409133045127,
+      "threshold": "0.36 (screening)",
+      "accuracy": 0.7152021772939346,
+      "precision": 0.6731324142353319,
+      "recall": 0.824950884086444,
+      "specificity": 0.6077337437475953,
+      "f1": 0.7413488700564972
+    },
+    {
+      "mode": "clinical",
+      "roc_auc": 0.9367572156196945,
+      "auc_95ci": "[0.890, 0.973]",
+      "brier": 0.09130545819377413,
+      "threshold": "0.50 (default)",
+      "accuracy": 0.8985507246376812,
+      "precision": 0.9078947368421053,
+      "recall": 0.9078947368421053,
+      "specificity": 0.8870967741935484,
+      "f1": 0.9078947368421053
+    },
+    {
+      "mode": "clinical",
+      "roc_auc": 0.9367572156196945,
+      "auc_95ci": "[0.890, 0.973]",
+      "brier": 0.09130545819377413,
+      "threshold": "0.52 (screening)",
+      "accuracy": 0.8985507246376812,
+      "precision": 0.9078947368421053,
+      "recall": 0.9078947368421053,
+      "specificity": 0.8870967741935484,
+      "f1": 0.9078947368421053
+    }
+  ],
+  "proposal_vs_final": [
+    {
+      "mode": "basic",
+      "metric": "ROC-AUC",
+      "proposal (original pipeline)": 0.8,
+      "final @0.5": 0.8011954310672611,
+      "final @screening threshold": 0.8011954310672611
+    },
+    {
+      "mode": "basic",
+      "metric": "accuracy",
+      "proposal (original pipeline)": 0.74,
+      "final @0.5": 0.7326982892690513,
+      "final @screening threshold": 0.7152021772939346
+    },
+    {
+      "mode": "basic",
+      "metric": "recall",
+      "proposal (original pipeline)": 0.69,
+      "final @0.5": 0.6976424361493124,
+      "final @screening threshold": 0.824950884086444
+    },
+    {
+      "mode": "clinical",
+      "metric": "ROC-AUC",
+      "proposal (original pipeline)": 0.94,
+      "final @0.5": 0.9367572156196945,
+      "final @screening threshold": 0.9367572156196945
+    },
+    {
+      "mode": "clinical",
+      "metric": "accuracy",
+      "proposal (original pipeline)": 0.87,
+      "final @0.5": 0.8985507246376812,
+      "final @screening threshold": 0.8985507246376812
+    }
+  ],
+  "threshold_tradeoff": [
+    {
+      "mode": "basic",
+      "threshold": 0.2,
+      "accuracy": 0.5928265940902022,
+      "precision": 0.5503858628788726,
+      "recall": 0.9667976424361493,
+      "specificity": 0.2266256252404771,
+      "f1": 0.7014467963794455
+    },
+    {
+      "mode": "basic",
+      "threshold": 0.3,
+      "accuracy": 0.6674766718506998,
+      "precision": 0.6114896459585838,
+      "recall": 0.8992141453831042,
+      "specificity": 0.44055405925355906,
+      "f1": 0.7279522862823061
+    },
+    {
+      "mode": "basic",
+      "threshold": 0.36,
+      "accuracy": 0.7152021772939346,
+      "precision": 0.6731324142353319,
+      "recall": 0.824950884086444,
+      "specificity": 0.6077337437475953,
+      "f1": 0.7413488700564972
+    },
+    {
+      "mode": "basic",
+      "threshold": 0.4,
+      "accuracy": 0.7246306376360808,
+      "precision": 0.6944013781223084,
+      "recall": 0.7919449901768173,
+      "specificity": 0.6587148903424394,
+      "f1": 0.7399724644332263
+    },
+    {
+      "mode": "basic",
+      "threshold": 0.5,
+      "accuracy": 0.7326982892690513,
+      "precision": 0.7456950860982781,
+      "recall": 0.6976424361493124,
+      "specificity": 0.7670257791458254,
+      "f1": 0.7208688591149005
+    },
+    {
+      "mode": "basic",
+      "threshold": 0.6,
+      "accuracy": 0.7230754276827371,
+      "precision": 0.7952569169960474,
+      "recall": 0.5929273084479372,
+      "specificity": 0.8505194305502116,
+      "f1": 0.6793472144063027
+    },
+    {
+      "mode": "clinical",
+      "threshold": 0.2,
+      "accuracy": 0.855072463768116,
+      "precision": 0.8333333333333334,
+      "recall": 0.9210526315789473,
+      "specificity": 0.7741935483870968,
+      "f1": 0.875
+    },
+    {
+      "mode": "clinical",
+      "threshold": 0.3,
+      "accuracy": 0.8623188405797102,
+      "precision": 0.8433734939759037,
+      "recall": 0.9210526315789473,
+      "specificity": 0.7903225806451613,
+      "f1": 0.8805031446540881
+    },
+    {
+      "mode": "clinical",
+      "threshold": 0.4,
+      "accuracy": 0.8840579710144928,
+      "precision": 0.875,
+      "recall": 0.9210526315789473,
+      "specificity": 0.8387096774193549,
+      "f1": 0.8974358974358975
+    },
+    {
+      "mode": "clinical",
+      "threshold": 0.5,
+      "accuracy": 0.8985507246376812,
+      "precision": 0.9078947368421053,
+      "recall": 0.9078947368421053,
+      "specificity": 0.8870967741935484,
+      "f1": 0.9078947368421053
+    },
+    {
+      "mode": "clinical",
+      "threshold": 0.52,
+      "accuracy": 0.8985507246376812,
+      "precision": 0.9078947368421053,
+      "recall": 0.9078947368421053,
+      "specificity": 0.8870967741935484,
+      "f1": 0.9078947368421053
+    },
+    {
+      "mode": "clinical",
+      "threshold": 0.6,
+      "accuracy": 0.8913043478260869,
+      "precision": 0.9066666666666666,
+      "recall": 0.8947368421052632,
+      "specificity": 0.8870967741935484,
+      "f1": 0.9006622516556292
+    }
+  ],
+  "shap_mean_abs": {
+    "basic": {
+      "age": 0.0558,
+      "gender": 0.0027,
+      "height": 0.0062,
+      "weight": 0.0256,
+      "ap_hi": 0.1631,
+      "ap_lo": 0.0193,
+      "cholesterol": 0.0545,
+      "gluc": 0.008,
+      "smoke": 0.0022,
+      "alco": 0.0025,
+      "active": 0.013
+    },
+    "clinical": {
+      "Age": 0.0126,
+      "Sex": 0.0474,
+      "ChestPainType": 0.1012,
+      "RestingBP": 0.0117,
+      "Cholesterol": 0.0467,
+      "FastingBS": 0.0244,
+      "RestingECG": 0.0049,
+      "MaxHR": 0.0257,
+      "ExerciseAngina": 0.0379,
+      "Oldpeak": 0.0371,
+      "ST_Slope": 0.1927
+    }
+  }
+}
