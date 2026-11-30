@@ -26,6 +26,9 @@ export default async function ResultsPage(props: { params: Promise<{ locale: str
 
     const sessionData = prediction.session;
     const aiInsights = prediction.aiInsights as any; // { riskLevel, conclusion, recommendations }
+    const factors: any[] = Array.isArray(prediction.topFactors) ? (prediction.topFactors as any[])
+        : Array.isArray(aiInsights?.shapData) ? aiInsights.shapData : [];
+    const maxImpact = Math.max(0.01, ...factors.map((f) => Math.abs(f.impact ?? 0)));
 
     const authSession = await auth.api.getSession({
         headers: await headers()
@@ -155,6 +158,33 @@ export default async function ResultsPage(props: { params: Promise<{ locale: str
                             </div>
                             
                         </div>
+
+                        {/* Explainability: SHAP factors from the ML model */}
+                        {factors.length > 0 && (
+                            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                                <h4 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-1">{t('factorsTitle')}</h4>
+                                <p className="text-xs text-slate-500 mb-5">{t('factorsSubtitle')}</p>
+                                <ul className="space-y-3">
+                                    {factors.map((f: any, idx: number) => {
+                                        const up = (f.impact ?? 0) > 0;
+                                        const pts = f.impact_pct_points ?? Math.round((f.impact ?? 0) * 1000) / 10;
+                                        return (
+                                            <li key={idx} className="grid grid-cols-12 items-center gap-3 text-sm">
+                                                <span className="col-span-4 text-slate-700 font-medium truncate">{f.label ?? f.feature}</span>
+                                                <div className="col-span-6 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                                    <div className={`h-full rounded-full ${up ? 'bg-rose-500' : 'bg-emerald-500'}`}
+                                                         style={{ width: `${Math.max(4, (Math.abs(f.impact ?? 0) / maxImpact) * 100)}%` }} />
+                                                </div>
+                                                <span className={`col-span-2 text-right font-semibold ${up ? 'text-rose-600' : 'text-emerald-600'}`}>
+                                                    {up ? '+' : '−'}{Math.abs(pts).toFixed(1)}
+                                                </span>
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                                <p className="text-xs text-slate-400 mt-4">{t('factorsFootnote')}</p>
+                            </div>
+                        )}
 
                     </div>
                 </div>

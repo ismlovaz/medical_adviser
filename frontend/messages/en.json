@@ -57,8 +57,7 @@
       "hr_max": "Heart rate cannot exceed 220",
       "oldpeak_min": "Value cannot be negative",
       "oldpeak_max": "Value cannot exceed 10",
-      "vessels_min": "Cannot be less than 0",
-      "vessels_max": "Cannot exceed 3"
+      "chol_mgdl_range": "Enter cholesterol in mg/dl (70-700) or leave it empty"
     }
   },
   "Dashboard": {
@@ -123,7 +122,6 @@
   "Clinical": {
     "groupSymptomatology": "Symptomatology",
     "groupEcgStress": "ECG & Stress Test",
-    "groupAngiography": "Angiography & Blood",
     "chestPainType": "Chest Pain Type",
     "cp_typical_angina": "Typical Angina",
     "cp_atypical_angina": "Atypical Angina",
@@ -142,11 +140,10 @@
     "slope_upsloping": "Upsloping",
     "slope_flat": "Flat",
     "slope_downsloping": "Downsloping",
-    "majorVessels": "Number of Major Vessels Colored by Fluoroscopy (0-3)",
-    "thalassemia": "Thalassemia",
-    "thal_normal": "Normal",
-    "thal_fixed_defect": "Fixed Defect",
-    "thal_reversable_defect": "Reversable Defect"
+    "groupBloodTests": "Blood Tests",
+    "cholesterolMgDl": "Serum Cholesterol (mg/dl)",
+    "cholesterolMgDlHint": "From a lab test. Leave empty if it was not measured.",
+    "fastingBS": "Fasting Blood Sugar > 120 mg/dl"
   },
   "Results": {
     "title": "Cardiovascular Risk Assessment",
@@ -159,6 +156,9 @@
     "moderateRisk": "Moderate Risk",
     "highRisk": "High Risk",
     "guestMode": "Guest mode: You have 1 attempt left.",
-    "registerCta": "Register & Save Results"
+    "registerCta": "Register & Save Results",
+    "factorsTitle": "What drives your risk",
+    "factorsSubtitle": "SHAP analysis of the machine-learning model: how much each input moves your risk, in percentage points.",
+    "factorsFootnote": "Red raises the risk, green lowers it, compared with the average person in the training data. This is a screening aid, not a diagnosis."
   }
 }

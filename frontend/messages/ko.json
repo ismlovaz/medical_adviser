@@ -57,8 +57,7 @@
       "hr_max": "심박수는 220을 초과할 수 없습니다.",
       "oldpeak_min": "값은 0 이상이어야 합니다.",
       "oldpeak_max": "값은 10을 초과할 수 없습니다.",
-      "vessels_min": "값은 0 이상이어야 합니다.",
-      "vessels_max": "값은 3을 초과할 수 없습니다."
+      "chol_mgdl_range": "콜레스테롤을 mg/dl 단위(70-700)로 입력하거나 비워 두십시오."
     }
   },
   "Dashboard": {
@@ -123,7 +122,6 @@
   "Clinical": {
     "groupSymptomatology": "증상학",
     "groupEcgStress": "심전도 및 부하 검사",
-    "groupAngiography": "혈관 조영술 및 혈액",
     "chestPainType": "흉통 유형",
     "cp_typical_angina": "전형적 협심증",
     "cp_atypical_angina": "비전형적 협심증",
@@ -142,11 +140,10 @@
     "slope_upsloping": "상향 경사",
     "slope_flat": "수평 경사",
     "slope_downsloping": "하향 경사",
-    "majorVessels": "투시 검사로 확인된 주요 혈관 수 (0-3)",
-    "thalassemia": "지중해빈혈",
-    "thal_normal": "정상",
-    "thal_fixed_defect": "고정 결손",
-    "thal_reversable_defect": "가역적 결손"
+    "groupBloodTests": "혈액 검사",
+    "cholesterolMgDl": "혈청 콜레스테롤 (mg/dl)",
+    "cholesterolMgDlHint": "혈액 검사 결과입니다. 측정하지 않았다면 비워 두십시오.",
+    "fastingBS": "공복 혈당 > 120 mg/dl"
   },
   "Results": {
     "title": "심혈관 위험도 평가 결과",
@@ -159,6 +156,9 @@
     "moderateRisk": "중간 위험",
     "highRisk": "높은 위험",
     "guestMode": "게스트 모드: 1회의 평가 기회가 남았습니다.",
-    "registerCta": "가입 및 결과 저장"
+    "registerCta": "가입 및 결과 저장",
+    "factorsTitle": "위험도에 영향을 주는 요인",
+    "factorsSubtitle": "머신러닝 모델의 SHAP 분석: 각 입력값이 위험도를 몇 %p 변화시키는지 보여 줍니다.",
+    "factorsFootnote": "빨간색은 위험을 높이고 초록색은 낮춥니다(학습 데이터의 평균 대비). 본 결과는 선별 보조 도구이며 진단이 아닙니다."
   }
 }

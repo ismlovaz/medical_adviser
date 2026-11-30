@@ -53,8 +53,9 @@ export async function submitScreening(
             exerciseAngina: data.exerciseAngina,
             oldpeak: data.oldpeak,
             stSlope: data.stSlope,
-            majorVessels: data.majorVessels,
-            thalassemia: data.thalassemia,
+            restingBP: mode === 'clinical' ? data.bloodPressureHi : undefined,
+            cholesterolMgDl: data.cholesterolMgDl ?? undefined,
+            fastingBS: data.fastingBS ?? undefined,
         }
     });
 
@@ -63,6 +64,7 @@ export async function submitScreening(
         data: {
             sessionId: healthSession.id,
             riskScore: analysis.riskPercentage,
+            topFactors: analysis.shapData || undefined,
             aiInsights: {
                 riskLevel: analysis.riskLevel,
                 conclusion: analysis.conclusion,

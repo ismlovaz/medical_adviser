@@ -33,8 +33,8 @@ Return ONLY a JSON object matching this structure. Use null for missing clinical
   "exerciseAngina": boolean | null,
   "oldpeak": number (e.g. 2.5) | null,
   "stSlope": "upsloping" | "flat" | "downsloping" | null,
-  "majorVessels": number (0-3) | null,
-  "thalassemia": "normal" | "fixed_defect" | "reversable_defect" | null
+  "cholesterolMgDl": number (serum cholesterol in mg/dl, e.g. 210) | null,
+  "fastingBS": boolean (fasting blood sugar > 120 mg/dl) | null
 }
 If a basic field is missing from text, use these defaults:
 gender: "M", age: 45, height: 175, weight: 75, bloodPressureHi: 120, bloodPressureLo: 80, cholesterolLevel: 1, glucoseLevel: 1, smoke: false, alco: false, active: true.

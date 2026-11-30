@@ -56,10 +56,10 @@ export const getAdvancedScreeningSchema = (t: (key: string) => string = (k) => k
         stSlope: z.enum(['upsloping', 'flat', 'downsloping'], {
             message: t('required')
         }),
-        majorVessels: z.number({ message: t('required') }).min(0, t('vessels_min')).max(3, t('vessels_max')),
-        thalassemia: z.enum(['normal', 'fixed_defect', 'reversable_defect'], {
-            message: t('required')
-        }),
+        // Serum cholesterol in mg/dl. Optional: the clinical model was trained with a
+        // "not measured" indicator, so an empty field is a valid input.
+        cholesterolMgDl: z.number().min(70, t('chol_mgdl_range')).max(700, t('chol_mgdl_range')).nullable().optional(),
+        fastingBS: z.boolean({ message: t('required') }),
     });
 };
 

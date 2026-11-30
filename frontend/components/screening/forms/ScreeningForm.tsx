@@ -43,7 +43,7 @@ export function ScreeningForm() {
             smoke: false, alco: false, active: true,
             chestPainType: null as any, restingECG: null as any, maxHeartRate: null as any,
             exerciseAngina: null as any, oldpeak: null as any, stSlope: null as any,
-            majorVessels: null as any, thalassemia: null as any,
+            cholesterolMgDl: null, fastingBS: null as any,
         },
         mode: 'onChange'
     });
@@ -79,7 +79,7 @@ export function ScreeningForm() {
         const step2Fields = ['cholesterolLevel', 'glucoseLevel', 'smoke', 'alco', 'active'];
         const step3Fields = ['chestPainType', 'exerciseAngina'];
         const step4Fields = ['restingECG', 'maxHeartRate', 'oldpeak', 'stSlope'];
-        const step5Fields = ['majorVessels', 'thalassemia'];
+        const step5Fields = ['cholesterolMgDl', 'fastingBS'];
 
         const errorFields = Object.keys(errors);
         
@@ -108,7 +108,7 @@ export function ScreeningForm() {
                 methods.reset(data);
                 
                 // Switch to clinical tab automatically if advanced fields were detected
-                if (data.chestPainType !== null || data.restingECG !== null || data.maxHeartRate !== null || data.oldpeak !== null || data.stSlope !== null || data.majorVessels !== null || data.thalassemia !== null) {
+                if (data.chestPainType !== null || data.restingECG !== null || data.maxHeartRate !== null || data.oldpeak !== null || data.stSlope !== null || data.cholesterolMgDl != null || data.fastingBS != null) {
                     setActiveTab('clinical');
                 }
                 
