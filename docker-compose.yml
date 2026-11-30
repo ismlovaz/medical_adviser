@@ -29,14 +29,13 @@ services:
     restart: unless-stopped
     ports:
       - "8000:8000"
-    volumes:
-      # Пробрасываем папку внутрь контейнера, 
-      # чтобы изменения в main.py применялись без пересборки образа
-      - ./ml-service:/app
+    # Models are trained during the image build (see ml-service/Dockerfile), so the
+    # source folder is not mounted over /app (that would hide the trained models).
+    environment:
+      - CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
     depends_on:
       db:
         condition: service_healthy
-    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
   adminer:
     image: adminer:latest
     container_name: medical_adminer
@@ -60,7 +59,7 @@ services:
       db:
         condition: service_healthy
       ml-api:
-        condition: service_started
+        condition: service_healthy
     environment:
       # Use the db container name instead of localhost
       - DATABASE_URL=postgresql://admin:admin@db:5432/medical_db?schema=public

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+models/
+catboost_info/
+notebooks/.ipynb_checkpoints/
+reports/figures/
